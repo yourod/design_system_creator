@@ -1,0 +1,21 @@
+theme:
+  id: light
+  brightness: light
+
+  colors:
+    primary: "{colors.semantic.primary}"
+    background: "{colors.semantic.background}"
+    surface: "{colors.semantic.surface}"
+    text_primary: "{colors.semantic.text_primary}"
+    text_secondary: "{colors.semantic.text_secondary}"
+
+  typography:
+    h1: "{typography.styles.h1}"
+    body: "{typography.styles.body}"
+
+  spacing: "{spacing.scale}"
+  radii: "{radii.scale}"
+  sizes: "{sizes.scale}"
+  durations: "{durations.scale}"
+  breakpoints: "{breakpoints.scale}"
+  shadows: "{shadows.scale}"

@@ -1,0 +1,7 @@
+shadows:
+  scale:
+    sm:
+      color: "#0000001A"
+      offset_x: 0
+      offset_y: 2
+      blur: 4

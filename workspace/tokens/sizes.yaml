@@ -1,0 +1,9 @@
+sizes:
+  scale:
+    icon_sm: 16
+    icon_md: 20
+    icon_lg: 24
+    control_sm: 32
+    control_md: 40
+    control_lg: 48
+    content_max_width: 1200

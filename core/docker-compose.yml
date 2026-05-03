@@ -1,0 +1,76 @@
+name: design_system_creator
+
+x-flutter-base: &flutter-base
+  build:
+    context: ${REPO_ROOT:-..}
+    dockerfile: core/docker/flutter.Dockerfile
+    args:
+      FLUTTER_BASE_IMAGE: ${FLUTTER_BASE_IMAGE:-ghcr.io/cirruslabs/flutter:beta}
+  image: ${FLUTTER_TOOLCHAIN_IMAGE:-design_system_flutter_toolchain:local}
+  working_dir: /repo
+  volumes:
+    - ${REPO_ROOT:-..}:/repo
+    - pub-cache:/var/cache/pub
+  environment:
+    PUB_CACHE: /var/cache/pub
+    CI: "true"
+
+services:
+  generator:
+    <<: *flutter-base
+    working_dir: /repo/core/packages/design_system_cli
+    command:
+      - sh
+      - -lc
+      - |
+        set -eu
+        dart pub get
+        cd /repo/core/packages/design_system_cli
+        dart run bin/design_system.dart validate /repo
+        dart run bin/design_system.dart generate /repo
+        cd /repo/.generated/design_system
+        flutter pub get
+        cd /repo/core/packages/design_system_preview
+        flutter pub get
+
+  preview_builder:
+    <<: *flutter-base
+    working_dir: /repo/core/packages/design_system_preview
+    command:
+      - sh
+      - -lc
+      - |
+        set -eu
+        flutter config --enable-web
+        flutter pub get
+        rm -rf build/web
+        flutter build web --release --pwa-strategy=none
+        rm -f build/web/flutter_service_worker.js
+
+  preview_server:
+    image: busybox:1.36.1
+    command:
+      - sh
+      - -lc
+      - |
+        httpd -f -p 8080 -h /site
+    volumes:
+      - ${REPO_ROOT:-..}/core/packages/design_system_preview/build/web:/site:ro
+    ports:
+      - "${PREVIEW_PORT:-8080}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8080/index.html
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 2s
+    restart: unless-stopped
+
+volumes:
+  pub-cache:

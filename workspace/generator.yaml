@@ -1,0 +1,21 @@
+generator:
+  output:
+    package_directory: .generated/design_system
+    directory: lib/src/generated
+    clean_before_generate: true
+
+  generated_files:
+    app: true
+    theme_data: true
+    theme_provider: true
+    colors: true
+    typography: true
+    spacing: true
+    radii: true
+    shadows: true
+    component_themes: true
+    preview_app: true
+
+  validation:
+    fail_on_missing_token: true
+    fail_on_unknown_field: true

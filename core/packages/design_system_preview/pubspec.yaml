@@ -1,0 +1,21 @@
+name: design_system_preview
+description: Flutter Web preview app for the generated design system.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  design_system:
+    path: ../../../.generated/design_system
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

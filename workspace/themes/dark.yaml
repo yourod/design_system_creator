@@ -1,0 +1,21 @@
+theme:
+  id: dark
+  brightness: dark
+
+  colors:
+    primary: "{colors.palette.blue.500}"
+    background: "{colors.palette.gray.900}"
+    surface: "{colors.palette.gray.500}"
+    text_primary: "{colors.palette.white}"
+    text_secondary: "{colors.palette.gray.100}"
+
+  typography:
+    h1: "{typography.styles.h1}"
+    body: "{typography.styles.body}"
+
+  spacing: "{spacing.scale}"
+  radii: "{radii.scale}"
+  sizes: "{sizes.scale}"
+  durations: "{durations.scale}"
+  breakpoints: "{breakpoints.scale}"
+  shadows: "{shadows.scale}"

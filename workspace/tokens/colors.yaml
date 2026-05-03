@@ -1,0 +1,22 @@
+colors:
+  palette:
+
+    blue:
+      500: "#3B82F6"
+      600: "#2563EB"
+
+    gray:
+      100: "#F3F4F6"
+      500: "#6B7280"
+      900: "#111827"
+
+    white: "#FFFFFF"
+    black: "#000000"
+    red  : "#FF0000"
+
+  semantic:
+    primary: "{colors.palette.blue.600}"
+    background: "{colors.palette.white}"
+    surface: "{colors.palette.gray.100}"
+    text_primary: "{colors.palette.gray.900}"
+    text_secondary: "{colors.palette.gray.500}"

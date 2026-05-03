@@ -1,0 +1,50 @@
+# OS / editors
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.codex
+
+# AI agent / local planning context
+AGENTS.md
+ROADMAP.md
+Roadmap.md
+roadmap.md
+docs/
+.agents/
+.aider*
+.claude/
+.cursor/
+.windsurf/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dart / Flutter / Pub
+**/.dart_tool/
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+**/doc/api/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/pubspec.lock
+
+# Generated design-system output
+.generated/
+.generated.nobody/
+*.nobody
+*.nobody/
+**/*.nobody
+**/*.nobody/
+
+# Generated preview wrappers and Flutter platform scaffold
+core/packages/design_system_preview/lib/main.dart
+core/packages/design_system_preview/lib/preview_app.dart
+core/packages/design_system_preview/lib/preview_home_page.dart
+core/packages/design_system_preview/.metadata
+core/packages/design_system_preview/linux/

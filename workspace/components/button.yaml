@@ -1,0 +1,35 @@
+button:
+  default_variant: primary
+
+  variants:
+    primary:
+      text_style: "{typography.styles.body}"
+      radius: "{radii.scale.md}"
+      padding_x: "{spacing.scale.lg}"
+      padding_y: "{spacing.scale.md}"
+      min_height: "{sizes.scale.control_md}"
+
+      states:
+        default:
+          background: "{colors.semantic.primary}"
+          foreground: "{colors.semantic.background}"
+
+        hover:
+          background: "{colors.palette.blue.500}"
+          foreground: "{colors.semantic.background}"
+
+        pressed:
+          background: "{colors.palette.blue.600}"
+          foreground: "{colors.semantic.background}"
+
+        focused:
+          background: "{colors.semantic.primary}"
+          foreground: "{colors.semantic.background}"
+
+        disabled:
+          background: "{colors.semantic.surface}"
+          foreground: "{colors.semantic.text_secondary}"
+
+        loading:
+          background: "{colors.semantic.primary}"
+          foreground: "{colors.semantic.background}"

@@ -1,0 +1,35 @@
+schema_version: 1
+
+design_system:
+  name: Atelier Design System
+  id: atelier_ds
+
+capabilities:
+  foundations: true
+  themes: true
+  components: true
+  preview: true
+
+flutter:
+  package_name: design_system
+  package_output_directory: .generated/design_system
+  output_directory: lib/src/generated
+  generate_preview_app: true
+
+imports:
+  tokens:
+    - tokens/colors.yaml
+    - tokens/typography.yaml
+    - tokens/spacing.yaml
+    - tokens/radii.yaml
+    - tokens/sizes.yaml
+    - tokens/durations.yaml
+    - tokens/breakpoints.yaml
+    - tokens/shadows.yaml
+  themes:
+    - themes/light.yaml
+    - themes/dark.yaml
+  components:
+    - components/button.yaml
+  preview:
+    - preview/preview.yaml

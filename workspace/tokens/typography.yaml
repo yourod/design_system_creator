@@ -1,0 +1,20 @@
+typography:
+  font_families:
+    primary: Inter
+
+  weights:
+    regular: 400
+    bold: 700
+
+  styles:
+    h1:
+      font_family: "{typography.font_families.primary}"
+      font_size: 32
+      line_height: 40
+      font_weight: "{typography.weights.bold}"
+
+    body:
+      font_family: "{typography.font_families.primary}"
+      font_size: 16
+      line_height: 24
+      font_weight: "{typography.weights.regular}"
